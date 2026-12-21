@@ -23,7 +23,7 @@ if(!/^[a-zA-Z0-9_-]{43}$/.test(encoded)){
 }
 try{
 const key=await crypto.subtle.importKey("raw",Uint8Array.from(atob(encoded.replace(/-/g,"+").replace(/_/g,"/")+"="),c=>c.charCodeAt(0)),{name:"AES-GCM"},false,["decrypt"]);
-const res=await fetch('./garden.bin?v=ebae0d99d81d75cae620',{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'});
+const res=await fetch('./garden.bin?v=c46a27d0336d623f6866',{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'});
 if(!res.ok)throw Error();
 const data=new Uint8Array(await res.arrayBuffer());
 const clear=await crypto.subtle.decrypt({name:"AES-GCM",iv:data.slice(0,12)},key,data.slice(12));
